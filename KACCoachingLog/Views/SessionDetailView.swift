@@ -162,9 +162,6 @@ struct SessionDetailView: View {
                 } label: {
                     Label(fixTitle(fix), systemImage: "wand.and.stars")
                 }
-            } else if !isValidLength && entry.end > entry.start {
-                Text("\(KACValidator.minSessionMinutes)분 미만 코칭은 인정되지 않아요. 실제 시간을 확인하거나 이 기록을 삭제해 주세요.")
-                    .foregroundStyle(.red)
             }
         } header: {
             Text("일시")
@@ -232,8 +229,21 @@ struct SessionDetailView: View {
         }
     }
 
+    /// 녹음도 변환된 텍스트도 없으면 변환할 것이 없다 — '녹음' 칸의 안내 하나로 충분하다.
+    private var hasNothingToTranscribe: Bool {
+        session.audioFileURL == nil && session.transcript.isEmpty
+            && (session.transcriptionState == .idle || session.transcriptionState == .inProgress)
+            && transcriptionCenter.progressValue(for: session) == nil
+    }
+
     @ViewBuilder
     private var transcriptSection: some View {
+        if !hasNothingToTranscribe {
+            transcriptSectionContent
+        }
+    }
+
+    private var transcriptSectionContent: some View {
         Section {
             transcriptStatus
             if !session.transcript.isEmpty || session.transcriptionState == .completed {
@@ -318,10 +328,6 @@ struct SessionDetailView: View {
             case .idle, .inProgress:
                 if session.audioFileURL != nil {
                     transcribeButton(title: String(localized: "텍스트로 변환"))
-                } else {
-                    Text("녹음 파일이 있으면 텍스트로 변환할 수 있어요.")
-                        .font(.body)
-                        .foregroundStyle(.secondary)
                 }
             }
         }

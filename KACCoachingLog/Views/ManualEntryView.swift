@@ -89,8 +89,6 @@ struct ManualEntryView: View {
                     }
                 } header: {
                     Text("D·E·F 시간 칸")
-                } footer: {
-                    Text("유료는 D칸, 무료는 E칸, 받은 코치더코치는 F칸에 분이 기록돼요.")
                 }
 
                 Section {
@@ -150,7 +148,6 @@ struct ManualEntryView: View {
             DatePicker("날짜", selection: dayBinding, displayedComponents: .date)
             DatePicker("시작", selection: startBinding, displayedComponents: .hourAndMinute)
             DatePicker("종료", selection: endBinding, in: endRange, displayedComponents: .hourAndMinute)
-            LabeledContent("기록될 시간", value: String(localized: "\(entry.recordedMinutes)분"))
             if certification.limitsSessionLength {
                 LabeledContent("인정 범위", value: KACValidator.allowedLengthText(for: entry))
             }

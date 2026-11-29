@@ -94,8 +94,6 @@ struct SettingsView: View {
                     Text(lockMessage)
                         .foregroundStyle(.red)
                 }
-            } header: {
-                Text("개인정보 보호")
             } footer: {
                 Text("켜면 앱을 열 때마다 Face ID 또는 기기 암호로 잠금을 해제해야 해요. 앱을 나가면 다시 잠기고, 앱 전환 화면에도 내용이 보이지 않아요.")
             }
@@ -116,8 +114,6 @@ struct SettingsView: View {
                 Stepper(value: $defaultSessionMinutes, in: range, step: 5) {
                     LabeledContent("기본 코칭 시간", value: String(localized: "\(defaultSessionMinutes)분"))
                 }
-            } header: {
-                Text("기본 코칭 시간")
             } footer: {
                 Text("직접 입력할 때 종료 시각이 이 시간만큼 채워져요. 녹음한 코칭은 실제 시간 그대로 기록돼요.")
             }

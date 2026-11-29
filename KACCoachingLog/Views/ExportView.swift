@@ -121,11 +121,6 @@ struct ExportView: View {
                 }
 
                 Section {
-                    if errorCount > 0 {
-                        Label("오류가 \(errorCount)건 있어요. 목록에서 빨간 표시가 있는 기록을 열어 고친 뒤 내보내 주세요.",
-                              systemImage: "xmark.octagon.fill")
-                            .foregroundStyle(.red)
-                    }
                     Button {
                         prepareFile(entries: entries)
                         if document != nil { showExporter = true }

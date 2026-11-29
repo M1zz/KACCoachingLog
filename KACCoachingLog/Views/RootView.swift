@@ -237,7 +237,8 @@ struct RootView: View {
                 pendingDelete = session
             }
             .id(session.uuid)
-        } else {
+        } else if !(sessions.isEmpty && drafts.isEmpty) {
+            // 기록이 하나도 없으면 목록의 '첫 코칭을 기록해 보세요' 안내 하나만 둔다.
             ContentUnavailableView(
                 "코칭을 선택하세요",
                 systemImage: "waveform",

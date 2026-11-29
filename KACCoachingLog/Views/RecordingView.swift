@@ -181,9 +181,9 @@ struct RecordingView: View {
             Section {
                 Toggle("오디오 녹음", isOn: $recordAudio)
             } footer: {
-                Text(recordAudio
-                     ? "녹음 전에 고객에게 녹음과 텍스트 변환에 대한 동의를 받아 주세요. 녹음 파일은 이 기기에 저장되고, 기록과 텍스트는 내 iCloud에 백업돼요."
-                     : "녹음 없이 시작·종료 시각만 기록해요.")
+                if recordAudio {
+                    Text("녹음 전에 고객에게 녹음과 텍스트 변환에 대한 동의를 받아 주세요. 녹음 파일은 이 기기에 저장되고, 기록과 텍스트는 내 iCloud에 백업돼요.")
+                }
             }
 
             Section {
@@ -201,7 +201,7 @@ struct RecordingView: View {
                 .disabled(isStarting)
                 .listRowInsets(EdgeInsets())
             } footer: {
-                Text("시작 시각은 버튼을 누른 순간, 종료 시각은 ‘종료’를 누른 순간으로 기록돼요. 코칭교육 시간 중 실습은 코칭일지에 넣지 않아요.")
+                Text("코칭교육 시간 중 실습은 코칭일지에 넣지 않아요.")
             }
         }
         .formStyle(.grouped)
@@ -237,10 +237,6 @@ struct RecordingView: View {
                             .frame(maxWidth: 260)
                             .accessibilityHidden(true)
                     }
-                    Text(KACDuration.hoursMinutes(Int(recorder.elapsed(at: context.date) / 60)))
-                        .font(.body)
-                        .foregroundStyle(.secondary)
-                        .monospacedDigit()
                 }
             }
 

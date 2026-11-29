@@ -2989,6 +2989,16 @@
         }
       }
     },
+    "코칭교육 시간 중 실습은 코칭일지에 넣지 않아요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Practice done during coach training doesn't go in the log."
+          }
+        }
+      }
+    },
     "코칭을 녹음하면 날짜·시간·분이 자동으로 기록되고, 대화는 텍스트로 변환돼요." : {
       "localizations" : {
         "en" : {
