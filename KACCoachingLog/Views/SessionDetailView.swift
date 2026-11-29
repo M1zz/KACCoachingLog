@@ -179,7 +179,7 @@ struct SessionDetailView: View {
     }
 
     private var kindSection: some View {
-        Section("구분") {
+        Section {
             Picker("구분", selection: $session.kind) {
                 // Keep a coach-the-coach record selectable even when the credential does not count it.
                 ForEach(certification.sessionKinds.contains(session.kind) ? certification.sessionKinds : SessionKind.allCases) { kind in

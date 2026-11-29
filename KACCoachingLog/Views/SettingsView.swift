@@ -103,8 +103,6 @@ struct SettingsView: View {
                 if trainingStart > 0 {
                     DatePicker("코칭 교육 시작일", selection: trainingStartBinding, displayedComponents: .date)
                 }
-            } header: {
-                Text("코칭 교육")
             } footer: {
                 Text("코칭 실습은 \(certification.title) 교육(\(certification.educationHours)시간)을 시작한 날 이후 기록만 인정돼요. 그 이전 코칭은 오류로 표시돼요.")
             }

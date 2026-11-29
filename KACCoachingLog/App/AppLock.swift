@@ -107,10 +107,6 @@ struct LockScreen: View {
                 Text("코칭일지가 잠겨 있어요")
                     .font(.title2.bold())
                 if lock.isLocked {
-                    Text("고객 정보 보호를 위해 Face ID 또는 기기 암호로 잠금을 해제해 주세요.")
-                        .font(.body)
-                        .multilineTextAlignment(.center)
-                        .foregroundStyle(.secondary)
                     if let message = lock.errorMessage {
                         Text(message)
                             .font(.body)

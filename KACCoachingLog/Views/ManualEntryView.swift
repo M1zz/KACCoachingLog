@@ -153,8 +153,6 @@ struct ManualEntryView: View {
             }
         } header: {
             Text("A 날짜 · B 시간")
-        } footer: {
-            Text("실제로 진행한 시각을 분 단위까지 정확히 적어 주세요.")
         }
     }
 
