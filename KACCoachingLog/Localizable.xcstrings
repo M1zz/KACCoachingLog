@@ -3364,6 +3364,218 @@
           }
         }
       }
+    },
+    "%lld단계 중 %lld단계" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Step %2$lld of %1$lld"
+          }
+        }
+      }
+    },
+    "CSV 파일 미리 보기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview CSV File"
+          }
+        }
+      }
+    },
+    "‘코칭 시작’을 누르면 녹음하며 시간이 적히고, 지난 코칭은 직접 입력할 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Start Coaching” records the session and logs the time. Past sessions can be entered by hand."
+          }
+        }
+      }
+    },
+    "건너뛰기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skip"
+          }
+        }
+      }
+    },
+    "김민준" : {
+      "comment" : "Onboarding sample client name",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emma Clarke"
+          }
+        }
+      }
+    },
+    "나중에" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Later"
+          }
+        }
+      }
+    },
+    "다음" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next"
+          }
+        }
+      }
+    },
+    "방금 적은 코칭이 협회 양식의 한 줄로 들어가요. 합계도 저절로 채워져요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The session you just logged becomes one row of the official form, and the totals are filled in for you."
+          }
+        }
+      }
+    },
+    "실제 기록은 목록 위의 ‘엑셀로 내보내기’에서 파일로 저장해요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To save your real log as a file, use “Export to Excel” above the list."
+          }
+        }
+      }
+    },
+    "엑셀 코칭일지가 채워져요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Excel log fills itself in"
+          }
+        }
+      }
+    },
+    "엑셀 파일 미리 보기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview Excel File"
+          }
+        }
+      }
+    },
+    "엑셀로 내보내기: 협회 양식 그대로 저장해요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export to Excel: save it in the official form"
+          }
+        }
+      }
+    },
+    "예시 코칭이에요. 고객 이름이나 코칭 시간을 바꾸면 누적 시간이 바로 바뀌어요. 저장되지는 않아요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is a sample session. Change the client name or the length and watch your total hours update. Nothing is saved."
+          }
+        }
+      }
+    },
+    "이제 내 코칭을 기록하세요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Now log your own coaching"
+          }
+        }
+      }
+    },
+    "이하늘" : {
+      "comment" : "Onboarding sample candidate name",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hannah Lee"
+          }
+        }
+      }
+    },
+    "직접 입력: 지난 코칭을 칸마다 채워요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manual Entry: fill in a past session field by field"
+          }
+        }
+      }
+    },
+    "첫 코칭 기록하기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Log My First Session"
+          }
+        }
+      }
+    },
+    "코칭 시간" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Length"
+          }
+        }
+      }
+    },
+    "코칭 시작: 녹음하며 시작과 끝 시각을 적어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start Coaching: record and log the start and end times"
+          }
+        }
+      }
+    },
+    "코칭 하나를 적어 보세요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Log one session"
+          }
+        }
+      }
+    },
+    "코칭일지_예시" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coaching_Log_Sample"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

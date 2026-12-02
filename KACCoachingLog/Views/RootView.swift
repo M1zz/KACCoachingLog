@@ -43,6 +43,11 @@ struct RootView: View {
     @State private var alertMessage: String?
     @State private var pendingDelete: CoachingSession?
     @State private var didRecover = false
+    /// 처음 설치한 사람에게만 한 번 보이는 안내. 기존 사용자는 켤 때 본 것으로 적는다.
+    @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
+    @State private var showOnboarding = false
+    /// 안내 끝에서 '첫 코칭 기록하기'를 눌렀다 — 안내가 다 닫힌 뒤 직접 입력을 연다(시트 둘이 겹치지 않게).
+    @State private var startAfterOnboarding = false
 
     private var entries: [LogEntry] { sessions.map(\.logEntry) }
 
@@ -102,6 +107,15 @@ struct RootView: View {
                 selectedID = id
             }
             .largeSheetOnPad()
+        }
+        .sheet(isPresented: $showOnboarding, onDismiss: {
+            hasSeenOnboarding = true
+            if startAfterOnboarding {
+                startAfterOnboarding = false
+                startManualEntry()
+            }
+        }) {
+            OnboardingView { startAfterOnboarding = true }
         }
         .sheet(isPresented: $showExport) {
             ExportView(sessions: sessions)
@@ -163,6 +177,7 @@ struct RootView: View {
             }
             #endif
             transcriptionCenter.recoverInterrupted(sessions)
+            decideOnboarding()
             // On a wide screen the detail column would otherwise start empty.
             if selectedID == nil && isRegularWidth { selectedID = sessions.first?.uuid }
         }
@@ -456,6 +471,22 @@ struct RootView: View {
         #else
         false
         #endif
+    }
+
+    /// 새 설치에만 띄운다. 기록이나 설정이 있으면 이미 쓰던 사람이니 본 것으로 적는다.
+    /// Siri 로 바로 녹음하러 왔거나 테스트로 켜졌으면 이번엔 띄우지 않는다.
+    private func decideOnboarding() {
+        guard !hasSeenOnboarding else { return }
+        let defaults = UserDefaults.standard
+        let hasSettings = [AppSettings.candidateNameKey, AppSettings.certificationKey, AppSettings.trainingStartKey]
+            .contains { defaults.object(forKey: $0) != nil }
+        if !sessions.isEmpty || !drafts.isEmpty || hasSettings {
+            hasSeenOnboarding = true
+            return
+        }
+        let isTesting = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+        guard !isTesting, siriRouter.recordingRequest == 0, siriRouter.sessionID == nil else { return }
+        showOnboarding = true
     }
 
     private func startManualEntry() {
