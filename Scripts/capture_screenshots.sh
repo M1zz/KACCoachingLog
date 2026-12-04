@@ -44,7 +44,7 @@ for entry in "${DEVICES[@]}"; do
       file="${screen%%:*}"; target="${screen#*:}"
       [ -s "$out/$file.png" ] && continue   # already captured; delete the file to retake
       seed=$([ "$target" = detail ] && echo -screenshotSeedWithError || echo -screenshotSeed)
-      args=(-AppleLanguages "($lang)" -AppleLocale "$region" "$seed" -screenshotCert "$cert")
+      args=(-AppleLanguages "($lang)" -AppleLocale "$region" "$seed" -screenshotCert "$cert" -LeeoSaleOff YES)
       [ -n "$target" ] && args+=(-screenshotScreen "$target")
       xcrun simctl launch --terminate-running-process "$id" "$BUNDLE" "${args[@]}" >/dev/null
       sleep 8
