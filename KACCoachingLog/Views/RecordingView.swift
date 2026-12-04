@@ -192,14 +192,13 @@ struct RecordingView: View {
                 } label: {
                     Label(recordAudio ? "녹음하며 코칭 시작" : "타이머로 코칭 시작",
                           systemImage: recordAudio ? "record.circle.fill" : "timer")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 6)
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(recordAudio ? Color.red : Color.accentColor)
+                .buttonStyle(recordAudio
+                             ? FilledButtonStyle(fill: LogPalette.stamp, label: .white)
+                             : FilledButtonStyle())
                 .disabled(isStarting)
                 .listRowInsets(EdgeInsets())
+                .listRowBackground(Color.clear)
             } footer: {
                 Text("코칭교육 시간 중 실습은 코칭일지에 넣지 않아요.")
             }
@@ -246,7 +245,8 @@ struct RecordingView: View {
                 lengthGuide(at: context.date)
             }
 
-            HStack(spacing: 40) {
+            // 끝내기가 가장 크다. 멈춤은 그 옆에 작게.
+            HStack(alignment: .bottom, spacing: 40) {
                 Button {
                     if recorder.state == .recording {
                         recorder.pause()
@@ -256,8 +256,8 @@ struct RecordingView: View {
                 } label: {
                     VStack(spacing: 6) {
                         Image(systemName: recorder.state == .recording ? "pause.fill" : "play.fill")
-                            .font(.title)
-                            .frame(width: 72, height: 72)
+                            .font(.title3)
+                            .frame(width: 56, height: 56)
                             .background(.quaternary, in: Circle())
                             .accessibilityHidden(true)
                         Text(recorder.state == .recording ? "일시정지" : "계속")
@@ -271,13 +271,13 @@ struct RecordingView: View {
                 } label: {
                     VStack(spacing: 6) {
                         Image(systemName: "stop.fill")
-                            .font(.title)
+                            .font(.largeTitle)
                             .foregroundStyle(.white)
-                            .frame(width: 72, height: 72)
-                            .background(Color.red, in: Circle())
+                            .frame(width: 88, height: 88)
+                            .background(LogPalette.stamp, in: Circle())
                             .accessibilityHidden(true)
                         Text("종료 및 저장")
-                            .font(.body)
+                            .font(.body.weight(.semibold))
                     }
                 }
                 .buttonStyle(.plain)
@@ -294,11 +294,11 @@ struct RecordingView: View {
         switch recorder.state {
         case .paused:
             Label(recorder.wasInterrupted ? "전화 등으로 일시정지됐어요" : "일시정지됨", systemImage: "pause.circle")
-                .foregroundStyle(.orange)
+                .foregroundStyle(LogPalette.caution)
         case .recording:
             Label(recorder.isRecordingAudio ? "녹음 중" : "타이머 작동 중",
                   systemImage: recorder.isRecordingAudio ? "record.circle" : "timer")
-                .foregroundStyle(recorder.isRecordingAudio ? Color.red : Color.secondary)
+                .foregroundStyle(recorder.isRecordingAudio ? LogPalette.rejected : Color.secondary)
         case .idle:
             EmptyView()
         }
@@ -313,16 +313,16 @@ struct RecordingView: View {
             let minutes = entry.rangeMinutes
             if minutes > range.upperBound {
                 Label("최대 \(range.upperBound)분을 넘었어요. 넘는 시간은 인정되지 않아요.", systemImage: "xmark.octagon.fill")
-                    .foregroundStyle(.red)
+                    .foregroundStyle(LogPalette.rejected)
             } else if minutes >= range.upperBound - 10 {
                 Label("최대 인정 시간까지 \(range.upperBound - minutes)분 남았어요.", systemImage: "exclamationmark.triangle.fill")
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(LogPalette.caution)
             } else if minutes < range.lowerBound {
                 Text("인정 범위 \(KACValidator.allowedLengthText(for: entry)) · \(range.lowerBound - minutes)분 더 하면 인정돼요")
                     .foregroundStyle(.secondary)
             } else {
                 Label("인정 범위 \(KACValidator.allowedLengthText(for: entry))", systemImage: "checkmark.circle.fill")
-                    .foregroundStyle(.green)
+                    .foregroundStyle(LogPalette.approved)
             }
         }
     }
@@ -393,7 +393,7 @@ struct LevelMeter: View {
             ZStack(alignment: .leading) {
                 Capsule().fill(.quaternary)
                 Capsule()
-                    .fill(level > 0.85 ? Color.orange : Color.red)
+                    .fill(level > 0.85 ? LogPalette.caution : LogPalette.stamp)
                     .frame(width: max(4, proxy.size.width * level))
                     .animation(.linear(duration: 0.2), value: level)
             }

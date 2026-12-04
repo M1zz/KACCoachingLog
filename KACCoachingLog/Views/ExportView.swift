@@ -92,7 +92,7 @@ struct ExportView: View {
                 Section {
                     if issues.isEmpty {
                         Label("점검한 항목에서 문제가 발견되지 않았어요.", systemImage: "checkmark.seal.fill")
-                            .foregroundStyle(.green)
+                            .foregroundStyle(LogPalette.approved)
                     } else {
                         ForEach(issues) { issue in
                             IssueRow(issue: issue)

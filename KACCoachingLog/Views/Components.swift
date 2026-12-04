@@ -198,7 +198,7 @@ struct SavedIndicator: View {
         Label("저장됨", systemImage: "checkmark.circle.fill")
             .labelStyle(.titleAndIcon)
             .font(.footnote)
-            .foregroundStyle(.green)
+            .foregroundStyle(LogPalette.approved)
             .symbolEffect(.bounce, value: saveCount)
     }
 }
@@ -218,9 +218,9 @@ struct KindBadge: View {
 
     private var color: Color {
         switch kind {
-        case .paid: return .blue
-        case .free: return .green
-        case .coachTheCoach: return .purple
+        case .paid: return LogPalette.paidSeal
+        case .free: return LogPalette.freeSeal
+        case .coachTheCoach: return LogPalette.ctcSeal
         }
     }
 }
@@ -241,7 +241,7 @@ struct IssueRow: View {
             }
         } icon: {
             Image(systemName: issue.severity == .error ? "xmark.octagon.fill" : "exclamationmark.triangle.fill")
-                .foregroundStyle(issue.severity == .error ? Color.red : Color.orange)
+                .foregroundStyle(issue.severity == .error ? LogPalette.rejected : LogPalette.caution)
         }
     }
 }
@@ -353,6 +353,67 @@ extension View {
         #if os(iOS)
         if #available(iOS 18.0, *) {
             presentationSizing(.page)
+        } else {
+            self
+        }
+        #else
+        self
+        #endif
+    }
+}
+
+// MARK: - Palette
+
+/// 서류 느낌의 색 묶음. 라이트·다크·고대비 값은 Assets 의 colorset 에 있다.
+enum LogPalette {
+    /// 잉크 남색(AccentColor) 위에 얹는 글자.
+    static let onInk = Color("OnInk")
+    /// 주의 — 확인하면 좋은 항목.
+    static let caution = Color("Caution")
+    /// 승인 — 통과 · 저장됨 · 인정 범위.
+    static let approved = Color("Approved")
+    /// 반려 — 오류 · 인정 안 됨.
+    static let rejected = Color("Rejected")
+    /// 흰 글자를 얹는 도장 바탕.
+    static let paidSeal = Color("PaidSeal")
+    static let freeSeal = Color("FreeSeal")
+    static let ctcSeal = Color("CTCSeal")
+    static let stamp = Color("Stamp")
+}
+
+// MARK: - Buttons
+
+/// 화면의 주요 단추. 바탕과 글자를 직접 그려 다크 모드에서도 글자 대비가 지켜진다
+/// (잉크 남색 위에는 `onInk`, 녹음 도장 위에는 흰 글자).
+struct FilledButtonStyle: ButtonStyle {
+    var fill: Color = .accentColor
+    var label: Color = LogPalette.onInk
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
+        configuration.label
+            .font(.headline)
+            .multilineTextAlignment(.center)
+            .foregroundStyle(label)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .frame(maxWidth: .infinity, minHeight: 50)
+            .background(fill, in: shape)
+            .contentShape(shape)
+            .opacity(isEnabled ? (configuration.isPressed ? 0.8 : 1) : 0.5)
+    }
+}
+
+extension View {
+    /// 시트의 '완료' 단추. iOS 26 은 이 단추를 앱 색으로 꽉 채우고 흰 글자를 얹는데,
+    /// 다크 모드의 잉크색은 밝아서 흰 글자가 묻힌다. 흰 글자용 도장 바탕으로 채운다.
+    /// 글자만 그리는 곳(이전 iOS · macOS)에서는 시스템 모양 그대로 둔다.
+    @ViewBuilder
+    func solidDoneTint() -> some View {
+        #if os(iOS)
+        if #available(iOS 26.0, *) {
+            tint(LogPalette.paidSeal)
         } else {
             self
         }

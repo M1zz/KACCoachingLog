@@ -124,6 +124,7 @@ struct ManualEntryView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("완료", systemImage: "checkmark") { finish() }
+                        .solidDoneTint()
                         .disabled(!missingCells.isEmpty)
                 }
             }
@@ -163,16 +164,16 @@ struct ManualEntryView: View {
         Section {
             if missing.isEmpty && issues.isEmpty {
                 Label("모든 칸이 채워졌고 문제가 없어요.", systemImage: "checkmark.seal.fill")
-                    .foregroundStyle(.green)
+                    .foregroundStyle(LogPalette.approved)
             }
             ForEach(missing, id: \.self) { text in
                 Label(text, systemImage: "square.dashed")
-                    .foregroundStyle(.red)
+                    .foregroundStyle(LogPalette.rejected)
             }
             ForEach(issues) { issue in
                 Label(issue.message,
                       systemImage: issue.severity == .error ? "xmark.octagon.fill" : "exclamationmark.triangle.fill")
-                    .foregroundStyle(issue.severity == .error ? Color.red : Color.orange)
+                    .foregroundStyle(issue.severity == .error ? LogPalette.rejected : LogPalette.caution)
             }
         } header: {
             Text("작성 점검")

@@ -38,6 +38,7 @@ struct CalendarView: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("완료", systemImage: "checkmark") { dismiss() }
+                        .solidDoneTint()
                 }
             }
         }
@@ -117,7 +118,7 @@ struct CalendarView: View {
             VStack(spacing: 4) {
                 Text("\(calendar.component(.day, from: day))")
                     .font(.body.weight(isToday ? .bold : .regular))
-                    .foregroundStyle(isSelected ? Color.white : (isToday ? Color.accentColor : Color.primary))
+                    .foregroundStyle(isSelected ? LogPalette.onInk : (isToday ? Color.accentColor : Color.primary))
                     .frame(width: 34, height: 34)
                     .background(isSelected ? Color.accentColor : Color.clear, in: Circle())
                 Text(count > 0 ? "\(count)건" : " ")

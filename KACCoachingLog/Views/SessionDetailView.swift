@@ -151,7 +151,7 @@ struct SessionDetailView: View {
                         Image(systemName: isValidLength ? "checkmark.circle.fill" : "xmark.octagon.fill")
                         Text(KACValidator.allowedLengthText(for: entry))
                     }
-                    .foregroundStyle(isValidLength ? Color.green : Color.red)
+                    .foregroundStyle(isValidLength ? LogPalette.approved : LogPalette.rejected)
                 }
             }
             if limitsLength, let fix = KACValidator.lengthFix(for: entry) {
@@ -306,7 +306,7 @@ struct SessionDetailView: View {
             case .failed:
                 Label(session.transcriptionError.isEmpty ? String(localized: "변환에 실패했어요.") : session.transcriptionError,
                       systemImage: "exclamationmark.triangle.fill")
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(LogPalette.caution)
                     .font(.body)
                 transcribeButton(title: String(localized: "다시 시도"))
             case .completed:
@@ -323,7 +323,7 @@ struct SessionDetailView: View {
                 if !session.transcriptionError.isEmpty {
                     Text(session.transcriptionError)
                         .font(.body)
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(LogPalette.caution)
                 }
             case .idle, .inProgress:
                 if session.audioFileURL != nil {

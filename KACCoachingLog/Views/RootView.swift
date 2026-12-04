@@ -114,6 +114,7 @@ struct RootView: View {
                     .toolbar {
                         ToolbarItem(placement: .confirmationAction) {
                             Button("완료", systemImage: "checkmark") { showSettings = false }
+                                .solidDoneTint()
                         }
                     }
             }
@@ -154,7 +155,7 @@ struct RootView: View {
                 case "recording": showRecording = true
                 case "export": showExport = true
                 case "calendar": showCalendar = true
-                case "settings": showSettings = true
+                case "settings", "settingsGuide": showSettings = true
                 case "manual": startManualEntry()
                 default: break
                 }
@@ -266,6 +267,13 @@ struct RootView: View {
                 ForEach(globalIssues) { issue in
                     IssueRow(issue: issue)
                 }
+                // 점검을 보고 바로 내보낸다. 건별로 걸린 것은 내보내기 화면에 모두 나온다.
+                Button {
+                    showExport = true
+                } label: {
+                    Label("엑셀로 내보내기", systemImage: "square.and.arrow.up")
+                }
+                .help("코칭일지 엑셀로 내보내기")
                 // 기록한 코칭 시간이 쌓였을 때만, 드물게 응원을 부탁한다. 코칭을 마치고 돌아온 목록이다 (모달 아님)
                 LeeoTipAskSlot<KACCoachingLogSpec>(tipJar: KACCoachingLogSpec.tipJar,
                                                    reached: Self.isScreenshot ? [] : KACCoachingLogTipMoments.reached(totalMinutes: summary.totalMinutes))
@@ -332,6 +340,7 @@ struct RootView: View {
                 }
             }
         }
+        .safeAreaInset(edge: .bottom, spacing: 0) { startBar }
         .navigationTitle("코칭일지")
         .navigationSplitViewColumnWidth(min: 320, ideal: 400, max: 480)
         .focusedSceneValue(\.coachingActions, CoachingActions(
@@ -345,43 +354,14 @@ struct RootView: View {
             export: { showExport = true }
         ))
         .toolbar {
+            // 위에는 달력과 설정만. 코칭 시작과 추가는 아래 막대에, 내보내기는 작성 점검 밑에 있다.
             ToolbarItemGroup(placement: .primaryAction) {
-                Button {
-                    showRecording = true
-                    IntentDonationManager.shared.donate(intent: OpenRecordingIntent())
-                } label: {
-                    Label("코칭 시작", systemImage: "record.circle")
-                }
-                .help("녹음하며 코칭 시작")
-
-                Menu {
-                    Button {
-                        startManualEntry()
-                    } label: {
-                        Label("직접 입력", systemImage: "square.and.pencil")
-                    }
-                    Button {
-                        showAudioImporter = true
-                    } label: {
-                        Label("오디오 파일 가져오기", systemImage: "waveform.badge.plus")
-                    }
-                } label: {
-                    Label("추가", systemImage: "plus")
-                }
-
                 Button {
                     showCalendar = true
                 } label: {
                     Label("달력", systemImage: "calendar")
                 }
                 .help("달력으로 보기")
-
-                Button {
-                    showExport = true
-                } label: {
-                    Label("엑셀로 내보내기", systemImage: "square.and.arrow.up")
-                }
-                .help("코칭일지 엑셀로 내보내기")
 
                 #if os(iOS)
                 Button {
@@ -397,6 +377,50 @@ struct RootView: View {
                 #endif
             }
         }
+    }
+
+    /// 목록 아래에 늘 서 있는 막대. 가장 자주 하는 일(코칭 시작) 하나를 크게, 나머지 추가 방법은 옆 ＋ 에.
+    private var startBar: some View {
+        HStack(spacing: 10) {
+            Button {
+                showRecording = true
+                IntentDonationManager.shared.donate(intent: OpenRecordingIntent())
+            } label: {
+                Label("코칭 시작", systemImage: "record.circle")
+            }
+            .buttonStyle(FilledButtonStyle())
+            .help("녹음하며 코칭 시작")
+
+            Menu {
+                Button {
+                    startManualEntry()
+                } label: {
+                    Label("직접 입력", systemImage: "square.and.pencil")
+                }
+                Button {
+                    showAudioImporter = true
+                } label: {
+                    Label("오디오 파일 가져오기", systemImage: "waveform.badge.plus")
+                }
+            } label: {
+                Label("추가", systemImage: "plus")
+                    .labelStyle(.iconOnly)
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(Color.accentColor)
+                    .frame(minWidth: 50, minHeight: 50, maxHeight: .infinity)
+                    // 회색 채움은 고대비에서 진해져 ＋ 가 묻힌다. 잉크색을 옅게 깔아 어느 모양에서도 대비를 지킨다.
+                    .background(Color.accentColor.opacity(0.12), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            }
+            .buttonStyle(.plain)
+            .menuIndicator(.hidden)
+            .fixedSize(horizontal: true, vertical: false)
+            .help("추가")
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+        .background(.bar)
     }
 
     private struct MonthGroup {
@@ -523,7 +547,7 @@ struct SessionRow: View {
                 if !issues.isEmpty {
                     let hasError = issues.contains { $0.severity == .error }
                     Image(systemName: hasError ? "xmark.octagon.fill" : "exclamationmark.triangle.fill")
-                        .foregroundStyle(hasError ? Color.red : Color.orange)
+                        .foregroundStyle(hasError ? LogPalette.rejected : LogPalette.caution)
                         .help(issues.map(\.message).joined(separator: "\n"))
                         .accessibilityLabel(Text(issues.map(\.message).joined(separator: ", ")))
                 }
@@ -547,7 +571,7 @@ struct SessionRow: View {
             case .failed:
                 Image(systemName: "text.bubble.badge.exclamationmark")
                     .font(.body)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(LogPalette.caution)
                     .accessibilityLabel(Text("변환에 실패했어요."))
             case .idle, .inProgress:
                 EmptyView()
@@ -595,11 +619,11 @@ struct SummaryCard: View {
                     systemImage: errorCount > 0 ? "xmark.octagon.fill" : "exclamationmark.triangle.fill"
                 )
                 .font(.body)
-                .foregroundStyle(errorCount > 0 ? Color.red : Color.orange)
+                .foregroundStyle(errorCount > 0 ? LogPalette.rejected : LogPalette.caution)
             } else if summary.entryCount > 0 {
                 Label("작성 점검 통과", systemImage: "checkmark.seal.fill")
                     .font(.body)
-                    .foregroundStyle(.green)
+                    .foregroundStyle(LogPalette.approved)
             }
         }
         .padding(.vertical, 6)

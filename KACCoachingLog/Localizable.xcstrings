@@ -3364,6 +3364,106 @@
           }
         }
       }
+    },
+    "목표 시간과 작성 점검 규칙이 이 자격증에 맞춰져요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Goal hours and log checks follow this credential."
+          }
+        }
+      }
+    },
+    "ICF 코칭 로그 기준으로 유료·프로보노 시간을 모아요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paid and pro bono hours are collected for the ICF coaching log."
+          }
+        }
+      }
+    },
+    "켜면 앱을 열 때마다 잠금을 풀어야 해요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When on, you unlock the app each time you open it."
+          }
+        }
+      }
+    },
+    "교육을 시작한 날 이후의 코칭만 인정돼요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only sessions from the day your training started count."
+          }
+        }
+      }
+    },
+    "직접 입력할 때 종료 시각이 이 시간만큼 채워져요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When you add a session by hand, the end time is filled in this far after the start."
+          }
+        }
+      }
+    },
+    "코칭 녹음은 고객 동의를 받은 경우에만 사용해 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Record coaching only with your client's consent."
+          }
+        }
+      }
+    },
+    "기록과 텍스트는 내 iCloud에 자동으로 백업돼요. 개발자는 볼 수 없어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Records and transcripts back up to your iCloud automatically. The developer can't see them."
+          }
+        }
+      }
+    },
+    "응시 전에 %@의 최신 안내를 확인해 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check the latest guidance from %@ before applying."
+          }
+        }
+      }
+    },
+    "설정 안내" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About These Settings"
+          }
+        }
+      }
+    },
+    "자세히 알아보기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Learn More"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

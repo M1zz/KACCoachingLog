@@ -111,16 +111,14 @@ struct LockScreen: View {
                         Text(message)
                             .font(.body)
                             .multilineTextAlignment(.center)
-                            .foregroundStyle(.red)
+                            .foregroundStyle(LogPalette.rejected)
                     }
                     Button {
                         Task { await lock.unlock() }
                     } label: {
                         Label("잠금 해제", systemImage: AppLock.biometryIcon)
-                            .font(.body.weight(.semibold))
                     }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.large)
+                    .buttonStyle(FilledButtonStyle())
                     .disabled(lock.isAuthenticating)
                 }
             }

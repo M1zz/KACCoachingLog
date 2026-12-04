@@ -5,7 +5,7 @@ import SwiftData
 /// App Store screenshot mode, Debug builds only. Launch arguments:
 ///   -screenshotSeed            replace all records with fictional sample sessions
 ///   -screenshotSeedWithError   same, plus one over-long session to show the length check
-///   -screenshotScreen <name>   open detail | recording | export | settings | manual
+///   -screenshotScreen <name>   open detail | recording | export | calendar | settings | settingsGuide | manual
 ///   -screenshotCert <raw>      credential to select (default kac)
 enum ScreenshotSupport {
     private static var arguments: [String] { ProcessInfo.processInfo.arguments }
