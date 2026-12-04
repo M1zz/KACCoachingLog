@@ -31,6 +31,8 @@ struct RootView: View {
     /// iPad portrait shows the list next to the detail instead of hiding it.
     @State private var columnVisibility: NavigationSplitViewVisibility = .all
     @State private var showRecording = false
+    /// 설정 ▸ 앞으로 만들 기능의 '새 디자인' 스위치. 꺼져 있으면(기본) 지금 짜임 — 코칭 시작 · 추가 · 내보내기가 위 도구 막대에 있다.
+    @AppStorage(LeeoPreview.key("design.new")) private var newDesign = false
     /// Siri · Spotlight 로 들어온 요청 (→ App/CoachingIntents.swift)
     @Bindable private var siriRouter = SiriRouter.shared
     @Environment(\.scenePhase) private var scenePhase
@@ -268,12 +270,14 @@ struct RootView: View {
                     IssueRow(issue: issue)
                 }
                 // 점검을 보고 바로 내보낸다. 건별로 걸린 것은 내보내기 화면에 모두 나온다.
-                Button {
-                    showExport = true
-                } label: {
-                    Label("엑셀로 내보내기", systemImage: "square.and.arrow.up")
+                if newDesign {
+                    Button {
+                        showExport = true
+                    } label: {
+                        Label("엑셀로 내보내기", systemImage: "square.and.arrow.up")
+                    }
+                    .help("코칭일지 엑셀로 내보내기")
                 }
-                .help("코칭일지 엑셀로 내보내기")
                 // 기록한 코칭 시간이 쌓였을 때만, 드물게 응원을 부탁한다. 코칭을 마치고 돌아온 목록이다 (모달 아님)
                 LeeoTipAskSlot<KACCoachingLogSpec>(tipJar: KACCoachingLogSpec.tipJar,
                                                    reached: Self.isScreenshot ? [] : KACCoachingLogTipMoments.reached(totalMinutes: summary.totalMinutes))
@@ -340,7 +344,9 @@ struct RootView: View {
                 }
             }
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) { startBar }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if newDesign { startBar }
+        }
         .navigationTitle("코칭일지")
         .navigationSplitViewColumnWidth(min: 320, ideal: 400, max: 480)
         .focusedSceneValue(\.coachingActions, CoachingActions(
@@ -356,12 +362,49 @@ struct RootView: View {
         .toolbar {
             // 위에는 달력과 설정만. 코칭 시작과 추가는 아래 막대에, 내보내기는 작성 점검 밑에 있다.
             ToolbarItemGroup(placement: .primaryAction) {
+                // 지금 짜임(새 디자인을 켜지 않았을 때): 코칭 시작과 추가가 위에 있다.
+                // 새 디자인을 모두에게 내는 배포에서 이 묶음을 지운다.
+                if !newDesign {
+                    Button {
+                        showRecording = true
+                        IntentDonationManager.shared.donate(intent: OpenRecordingIntent())
+                    } label: {
+                        Label("코칭 시작", systemImage: "record.circle")
+                    }
+                    .help("녹음하며 코칭 시작")
+
+                    Menu {
+                        Button {
+                            startManualEntry()
+                        } label: {
+                            Label("직접 입력", systemImage: "square.and.pencil")
+                        }
+                        Button {
+                            showAudioImporter = true
+                        } label: {
+                            Label("오디오 파일 가져오기", systemImage: "waveform.badge.plus")
+                        }
+                    } label: {
+                        Label("추가", systemImage: "plus")
+                    }
+                }
+
                 Button {
                     showCalendar = true
                 } label: {
                     Label("달력", systemImage: "calendar")
                 }
                 .help("달력으로 보기")
+
+                // 지금 짜임에서는 내보내기도 위에 있다(새 디자인은 작성 점검 밑).
+                if !newDesign {
+                    Button {
+                        showExport = true
+                    } label: {
+                        Label("엑셀로 내보내기", systemImage: "square.and.arrow.up")
+                    }
+                    .help("코칭일지 엑셀로 내보내기")
+                }
 
                 #if os(iOS)
                 Button {

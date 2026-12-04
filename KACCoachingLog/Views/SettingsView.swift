@@ -156,6 +156,11 @@ struct SettingsView: View {
                 Text("응시 전에 \(certification.body.title)의 최신 안내를 확인해 주세요.")
             }
 
+            // 앞으로 만들 기능 — 새 디자인을 먼저 켜 보는 스위치가 여기 있다.
+            Section {
+                RoadmapRow()
+            }
+
             // 개발자 응원하기 — 판매 중인 팁이 있어야 선다.
             Section {
                 TipJarRow()
@@ -281,6 +286,36 @@ private struct VaultRow: View {
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
                             Button("닫기", systemImage: "xmark") { showVault = false }
+                        }
+                    }
+            }
+            .frame(minWidth: 420, minHeight: 520)
+        }
+        #endif
+    }
+}
+
+/// 앞으로 만들 기능(LeeoKit 로드맵) 줄. 금고 줄과 같이 iOS 는 밀어서, macOS 설정 창은 시트로 연다.
+private struct RoadmapRow: View {
+    @State private var showRoadmap = false
+
+    var body: some View {
+        #if os(iOS)
+        NavigationLink { LeeoRoadmapView<KACCoachingLogSpec>() } label: {
+            Label(LeeoRoadmapText.entry, systemImage: "hammer")
+        }
+        #else
+        Button {
+            showRoadmap = true
+        } label: {
+            Label(LeeoRoadmapText.entry, systemImage: "hammer")
+        }
+        .sheet(isPresented: $showRoadmap) {
+            NavigationStack {
+                LeeoRoadmapView<KACCoachingLogSpec>()
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("닫기", systemImage: "xmark") { showRoadmap = false }
                         }
                     }
             }

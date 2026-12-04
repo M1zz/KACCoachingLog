@@ -1,5 +1,6 @@
 import SwiftData
 import SwiftUI
+import LeeoKit
 
 /// Values chosen before a session starts. Everything can be edited afterwards.
 struct SessionDraft {
@@ -43,6 +44,9 @@ struct RecordingView: View {
     @AppStorage(AppSettings.requireOnDeviceKey) private var requireOnDevice = true
     @AppStorage(AppSettings.recordAudioByDefaultKey) private var recordAudioByDefault = true
     @AppStorage(AppSettings.certificationKey) private var certification: Certification = .kac
+
+    /// 설정 ▸ 앞으로 만들 기능의 '새 디자인' 스위치. 꺼져 있으면(기본) 지금 짜임.
+    @AppStorage(LeeoPreview.key("design.new")) private var newDesign = false
 
     @State private var recorder = AudioRecorder()
     @State private var draft = SessionDraft()
@@ -187,18 +191,37 @@ struct RecordingView: View {
             }
 
             Section {
-                Button {
-                    Task { await start() }
-                } label: {
-                    Label(recordAudio ? "녹음하며 코칭 시작" : "타이머로 코칭 시작",
-                          systemImage: recordAudio ? "record.circle.fill" : "timer")
+                if newDesign {
+                    Button {
+                        Task { await start() }
+                    } label: {
+                        Label(recordAudio ? "녹음하며 코칭 시작" : "타이머로 코칭 시작",
+                              systemImage: recordAudio ? "record.circle.fill" : "timer")
+                    }
+                    .buttonStyle(recordAudio
+                                 ? FilledButtonStyle(fill: LogPalette.stamp, label: .white)
+                                 : FilledButtonStyle())
+                    .disabled(isStarting)
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+                } else {
+                    // 지금 짜임(새 디자인을 켜지 않았을 때). 새 디자인을 모두에게 내는 배포에서 이 갈래를 지운다.
+                    Button {
+                        Task { await start() }
+                    } label: {
+                        Label(recordAudio ? "녹음하며 코칭 시작" : "타이머로 코칭 시작",
+                              systemImage: recordAudio ? "record.circle.fill" : "timer")
+                            .font(.headline)
+                            // 다크 모드의 잉크색은 밝아서 흰 글자가 묻힌다 — 잉크 위에는 onInk.
+                            .foregroundStyle(recordAudio ? Color.white : LogPalette.onInk)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 6)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(recordAudio ? LogPalette.stamp : Color.accentColor)
+                    .disabled(isStarting)
+                    .listRowInsets(EdgeInsets())
                 }
-                .buttonStyle(recordAudio
-                             ? FilledButtonStyle(fill: LogPalette.stamp, label: .white)
-                             : FilledButtonStyle())
-                .disabled(isStarting)
-                .listRowInsets(EdgeInsets())
-                .listRowBackground(Color.clear)
             } footer: {
                 Text("코칭교육 시간 중 실습은 코칭일지에 넣지 않아요.")
             }
@@ -245,7 +268,7 @@ struct RecordingView: View {
                 lengthGuide(at: context.date)
             }
 
-            // 끝내기가 가장 크다. 멈춤은 그 옆에 작게.
+            // 새 디자인: 끝내기가 가장 크다. 멈춤은 그 옆에 작게. 지금 짜임: 둘이 같은 크기.
             HStack(alignment: .bottom, spacing: 40) {
                 Button {
                     if recorder.state == .recording {
@@ -256,8 +279,8 @@ struct RecordingView: View {
                 } label: {
                     VStack(spacing: 6) {
                         Image(systemName: recorder.state == .recording ? "pause.fill" : "play.fill")
-                            .font(.title3)
-                            .frame(width: 56, height: 56)
+                            .font(newDesign ? .title3 : .title)
+                            .frame(width: newDesign ? 56 : 72, height: newDesign ? 56 : 72)
                             .background(.quaternary, in: Circle())
                             .accessibilityHidden(true)
                         Text(recorder.state == .recording ? "일시정지" : "계속")
@@ -271,13 +294,13 @@ struct RecordingView: View {
                 } label: {
                     VStack(spacing: 6) {
                         Image(systemName: "stop.fill")
-                            .font(.largeTitle)
+                            .font(newDesign ? .largeTitle : .title)
                             .foregroundStyle(.white)
-                            .frame(width: 88, height: 88)
+                            .frame(width: newDesign ? 88 : 72, height: newDesign ? 88 : 72)
                             .background(LogPalette.stamp, in: Circle())
                             .accessibilityHidden(true)
                         Text("종료 및 저장")
-                            .font(.body.weight(.semibold))
+                            .font(newDesign ? .body.weight(.semibold) : .body)
                     }
                 }
                 .buttonStyle(.plain)
