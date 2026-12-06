@@ -171,8 +171,10 @@ struct RootView: View {
         }
         // 녹음 백업: 받은 녹음은 풀어 두고, 켜져 있으면 새 녹음이 생길 때마다 올리고, 끄면 iCloud 에서 뺀다.
         .onChange(of: sessions.map(\.audioFileName), initial: true) {
-            AudioBackup.restore(sessions)
-            if backupAudio { AudioBackup.upload(sessions, in: modelContext) }
+            Task {
+                await AudioBackup.restore(sessions)
+                if backupAudio { AudioBackup.upload(sessions, in: modelContext) }
+            }
         }
         .onChange(of: backupAudio) { _, on in
             if on {

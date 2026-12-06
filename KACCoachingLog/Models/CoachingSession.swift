@@ -155,9 +155,15 @@ enum AudioBackup {
     }
 
     /// 다른 기기에서 올린 녹음을 이 기기에 풀어 둔다. 거기서 백업을 꺼도 여기 녹음은 남는다.
-    static func restore(_ sessions: [CoachingSession]) {
+    /// 켤 때(initial) 불린다 — 새 기기에서는 한 시간짜리 녹음 수십 MB 를 여러 개 풀어야 해서,
+    /// 메인에서 한꺼번에 쓰면 켜자마자 멈추고 와치독에 죽는다. 파일 쓰기는 메인 밖에서, 하나씩.
+    /// (iCloud 의 백업이 원본이라 쓰다 멈춰도 잃는 것은 없다 — 다음에 다시 푼다)
+    static func restore(_ sessions: [CoachingSession]) async {
         for session in sessions where session.audioBackedUp {
-            _ = session.audioFileURL
+            guard let name = session.audioFileName else { continue }
+            let url = AudioStorage.recordingsDirectory.appendingPathComponent(name)
+            guard !FileManager.default.fileExists(atPath: url.path), let data = session.audioBackup else { continue }
+            await Task.detached(priority: .utility) { try? data.write(to: url, options: .atomic) }.value
         }
     }
 
