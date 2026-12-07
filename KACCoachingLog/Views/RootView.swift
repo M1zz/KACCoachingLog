@@ -349,7 +349,13 @@ struct RootView: View {
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if newDesign { startBar }
         }
+        // 목록 위에 앱 이름을 적지 않는다. 맥에서는 창 제목이라 그대로 둔다.
+        #if os(iOS)
+        .navigationTitle("")
+        .navigationBarTitleDisplayMode(.inline)
+        #else
         .navigationTitle("코칭일지")
+        #endif
         .navigationSplitViewColumnWidth(min: 320, ideal: 400, max: 480)
         .focusedSceneValue(\.coachingActions, CoachingActions(
             record: {
