@@ -21,6 +21,8 @@ struct KACCoachingLogApp: App {
                 .appLock(appLock)
                 // 개발자가 보낸 의견에 답장하면, 앱이 앞으로 올 때 답장을 시트로 보여 준다 (LeeoKit).
                 .leeoFeedbackReplyNotice(KACCoachingLogSpec.self)
+                // 감사 · 축하, 그리고 두 번째 실행부터 Siri 에게 할 말을 한 번 알린다 (LeeoKit).
+                .leeoCelebrations(appName: KACCoachingLogSpec.displayName)
                 // 팁 상품을 불러오고 끝나지 않은 팁을 마저 센다 (무료 앱이라 LeeoStore 대신 혼자)
                 .task { await KACCoachingLogSpec.tipJar.startStandalone() }
                 #if os(iOS)

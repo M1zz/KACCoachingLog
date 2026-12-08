@@ -156,6 +156,11 @@ struct SettingsView: View {
                 Text("응시 전에 \(certification.body.title)의 최신 안내를 확인해 주세요.")
             }
 
+            // Siri와 단축어 — 앱을 열지 않고 쓸 수 있는 말을 모아 보여 준다 (LeeoKit).
+            Section {
+                ShortcutsRow()
+            }
+
             // 앞으로 만들 기능 — 새 디자인을 먼저 켜 보는 스위치가 여기 있다.
             Section {
                 RoadmapRow()
@@ -286,6 +291,36 @@ private struct VaultRow: View {
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
                             Button("닫기", systemImage: "xmark") { showVault = false }
+                        }
+                    }
+            }
+            .frame(minWidth: 420, minHeight: 520)
+        }
+        #endif
+    }
+}
+
+/// Siri와 단축어(LeeoKit) 줄. 금고 줄과 같이 iOS 는 밀어서, macOS 설정 창은 시트로 연다.
+private struct ShortcutsRow: View {
+    @State private var showShortcuts = false
+
+    var body: some View {
+        #if os(iOS)
+        NavigationLink { LeeoShortcutsView(appName: KACCoachingLogSpec.displayName) } label: {
+            Label(LeeoShortcutsText.entry, systemImage: "square.2.layers.3d")
+        }
+        #else
+        Button {
+            showShortcuts = true
+        } label: {
+            Label(LeeoShortcutsText.entry, systemImage: "square.2.layers.3d")
+        }
+        .sheet(isPresented: $showShortcuts) {
+            NavigationStack {
+                LeeoShortcutsView(appName: KACCoachingLogSpec.displayName)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("닫기", systemImage: "xmark") { showShortcuts = false }
                         }
                     }
             }
