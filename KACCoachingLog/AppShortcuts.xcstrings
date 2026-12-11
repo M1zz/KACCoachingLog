@@ -20,6 +20,56 @@
           }
         }
       }
+    },
+    "Make a log file in ${applicationName}" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} 파일 만들기"
+          }
+        }
+      }
+    },
+    "Export ${applicationName}" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} 내보내기"
+          }
+        }
+      }
+    },
+    "Make an Excel file in ${applicationName}" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} 엑셀 만들어 줘"
+          }
+        }
+      }
+    },
+    "Find sessions in ${applicationName}" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}에서 코칭 기록 찾기"
+          }
+        }
+      }
+    },
+    "Get a session transcript from ${applicationName}" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}에서 대화 글 가져오기"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

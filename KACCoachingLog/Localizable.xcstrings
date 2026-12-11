@@ -3676,6 +3676,226 @@
           }
         }
       }
+    },
+    "앱 잠금이 켜져 있어 코칭 기록을 꺼내지 않아요." : {
+      "comment" : "Siri: app lock is on, records are hidden",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Lock is on, so your coaching sessions stay private."
+          }
+        }
+      }
+    },
+    "그 코칭 기록을 찾지 못했어요." : {
+      "comment" : "Siri: the chosen session no longer exists",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t find that coaching session."
+          }
+        }
+      }
+    },
+    "이 코칭 기록에는 대화 글이 없어요." : {
+      "comment" : "Siri: the session has no transcript",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This session doesn’t have a transcript."
+          }
+        }
+      }
+    },
+    "그 기간에는 코칭 기록이 없어요." : {
+      "comment" : "Siri: no sessions in the chosen period",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There are no coaching sessions in that period."
+          }
+        }
+      }
+    },
+    "코칭 기록 찾기" : {
+      "comment" : "Siri: find coaching sessions in a period",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find Coaching Sessions"
+          }
+        }
+      }
+    },
+    "고른 기간의 코칭 기록을 최근 것부터 가져옵니다. 기간을 비우면 모든 기록이고, 고객 이름이나 주제로 거를 수 있어요." : {
+      "comment" : "Siri: find sessions description",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gets the coaching sessions in a period, newest first. Leave the dates empty for all sessions, or narrow them down by client name or topic."
+          }
+        }
+      }
+    },
+    "시작 날짜" : {
+      "comment" : "Siri: period start parameter",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start Date"
+          }
+        }
+      }
+    },
+    "끝 날짜" : {
+      "comment" : "Siri: period end parameter",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "End Date"
+          }
+        }
+      }
+    },
+    "고객 이름이나 주제" : {
+      "comment" : "Siri: optional keyword filter parameter",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Client Name or Topic"
+          }
+        }
+      }
+    },
+    "${from}부터 ${to}까지 코칭 기록 찾기" : {
+      "comment" : "Shortcuts: parameter summary of Find Coaching Sessions",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find coaching sessions from ${from} to ${to}"
+          }
+        }
+      }
+    },
+    "코칭 기록 %lld개를 찾았어요." : {
+      "comment" : "Siri: number of sessions found",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Found %lld coaching sessions."
+          }
+        }
+      }
+    },
+    "대화 글 가져오기" : {
+      "comment" : "Siri: get the transcript of a session",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get Session Transcript"
+          }
+        }
+      }
+    },
+    "고른 코칭 기록의 녹음을 글로 바꾼 대화를 가져옵니다." : {
+      "comment" : "Siri: get transcript description",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gets the transcript of the chosen coaching session’s recording."
+          }
+        }
+      }
+    },
+    "어느 코칭 기록의 대화 글을 가져올까요?" : {
+      "comment" : "Siri: asks which session",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which session’s transcript do you want?"
+          }
+        }
+      }
+    },
+    "${session} 대화 글 가져오기" : {
+      "comment" : "Shortcuts: parameter summary of Get Session Transcript",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get the transcript of ${session}"
+          }
+        }
+      }
+    },
+    "‘%@’ 대화 글을 가져왔어요." : {
+      "comment" : "Siri: transcript fetched. Argument is the session title",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Here’s the transcript of “%@”."
+          }
+        }
+      }
+    },
+    "코칭일지 파일 만들기" : {
+      "comment" : "Siri: make the coaching log file to submit",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make Coaching Log File"
+          }
+        }
+      }
+    },
+    "고른 기간의 코칭 기록으로 제출용 코칭일지 파일을 만듭니다. 한국코치협회는 엑셀, ICF는 CSV예요. 기간을 비우면 모든 기록입니다." : {
+      "comment" : "Siri: make log file description",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Makes the coaching log file to submit from the sessions in a period: an Excel workbook for the Korea Coach Association, a CSV for ICF. Leave the dates empty to include every session."
+          }
+        }
+      }
+    },
+    "${from}부터 ${to}까지 코칭일지 파일 만들기" : {
+      "comment" : "Shortcuts: parameter summary of Make Coaching Log File",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make a coaching log file from ${from} to ${to}"
+          }
+        }
+      }
+    },
+    "코칭 기록 %lld개로 코칭일지 파일을 만들었어요." : {
+      "comment" : "Siri: log file made. Argument is the number of sessions",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Made a coaching log file from %lld sessions."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

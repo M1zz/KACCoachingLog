@@ -190,5 +190,13 @@ check(csvText.contains("Total,,,,,,2.83,1"), "totals row: paid 2:50 → 2.83, pr
 check(icf.build().prefix(3) == Data([0xEF, 0xBB, 0xBF]), "UTF-8 BOM for Excel")
 try icf.build().write(to: outputDirectory.appendingPathComponent("sample-icf-log.csv"))
 
+print("Coaching log file (export screen · Shortcuts)")
+let kacFile = CoachingLogFile(candidateName: "이/현호", certification: .kac, entries: [e1])
+check(kacFile.fileExtension == "xlsx" && kacFile.fileName(on: date(2026, 9, 11, 21, 0)) == "코칭일지_이현호_20260911", "KCA: xlsx named after candidate, slashes dropped")
+check(kacFile.data().prefix(2) == Data([0x50, 0x4B]), "KCA: data is a zip workbook")
+let icfFile = CoachingLogFile(candidateName: "", certification: .acc, entries: [e1])
+check(icfFile.fileExtension == "csv" && icfFile.fileName(on: date(2026, 9, 11, 21, 0)) == "ICF_Coaching_Log_20260911", "ICF: csv without a name")
+check(icfFile.data().prefix(3) == Data([0xEF, 0xBB, 0xBF]), "ICF: same CSV as the ICF builder")
+
 print(failures == 0 ? "\nALL CORE CHECKS PASSED" : "\n\(failures) CHECK(S) FAILED")
 exit(failures == 0 ? 0 : 1)

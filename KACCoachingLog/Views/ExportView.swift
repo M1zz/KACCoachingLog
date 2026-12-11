@@ -28,22 +28,16 @@ struct ExportView: View {
             .map(\.logEntry)
     }
 
-    private var fileName: String {
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.dateFormat = "yyyyMMdd"
-        let name = candidateName
-            .trimmingCharacters(in: .whitespacesAndNewlines)
-            .components(separatedBy: CharacterSet(charactersIn: "/\\:?%*|\"<>"))
-            .joined()
-        let suffix = name.isEmpty ? "" : "_\(name)"
-        let prefix = isICF ? "ICF_Coaching_Log" : "코칭일지"
-        return "\(prefix)\(suffix)_\(formatter.string(from: Date()))"
+    private var logFile: CoachingLogFile {
+        CoachingLogFile(candidateName: candidateName, certification: certification,
+                        entries: filteredEntries, includeExampleRows: includeExampleRows)
     }
+
+    private var fileName: String { logFile.fileName() }
 
     private var isICF: Bool { certification.body == .icf }
 
-    private var fileExtension: String { isICF ? "csv" : "xlsx" }
+    private var fileExtension: String { logFile.fileExtension }
 
     var body: some View {
         let entries = filteredEntries
@@ -182,16 +176,9 @@ struct ExportView: View {
     }
 
     private func prepareFile(entries: [LogEntry]) {
-        let data: Data
-        if isICF {
-            data = ICFLogBuilder(candidateName: candidateName, entries: entries).build()
-        } else {
-            data = KACWorkbookBuilder(
-                candidateName: candidateName,
-                entries: entries,
-                includeExampleRows: includeExampleRows
-            ).build()
-        }
+        var file = logFile
+        file.entries = entries
+        let data = file.data()
         document = LogDocument(data: data)
 
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent("Export", isDirectory: true)
