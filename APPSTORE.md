@@ -121,6 +121,10 @@ https://m1zz.github.io/KACCoachingLog/en/privacy.html
 
 https://m1zz.github.io/KACCoachingLog/en/
 
+## 카테고리
+
+생산성
+
 ## 연령 등급
 
 <!-- 내용 문항이 전부 '해당 없음' 인 앱이면 아래 줄의 주석을 풀어라.

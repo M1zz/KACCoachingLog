@@ -1,5 +1,21 @@
 # 릴리즈 노트
 
+## 2026.51.1
+
+### 앱스토어 (한국어)
+
+처음 켜면 예시 코칭으로 쓰는 법을 익혀요
+Siri와 단축어로 코칭 기록을 바로 찾아요
+단축어로 제출용 코칭일지 파일을 만들어요
+앱이 더 빠르고 안정적으로 켜져요
+
+### App Store (English)
+
+A quick sample log helps you get started
+Ask Siri or Shortcuts to find a session
+Create your log file from Shortcuts
+The app opens faster and more reliably
+
 ## 2026.49.1
 
 ### 앱스토어 (한국어)
