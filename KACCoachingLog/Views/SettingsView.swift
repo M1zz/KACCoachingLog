@@ -166,6 +166,11 @@ struct SettingsView: View {
                 RoadmapRow()
             }
 
+            // 함께 쓰는 앱 - 같은 사람이 만든 다른 앱 (LeeoKit).
+            Section {
+                FamilyRow()
+            }
+
             // 개발자 응원하기 — 판매 중인 팁이 있어야 선다.
             Section {
                 TipJarRow()
@@ -321,6 +326,34 @@ private struct ShortcutsRow: View {
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
                             Button("닫기", systemImage: "xmark") { showShortcuts = false }
+                        }
+                    }
+            }
+            .frame(minWidth: 420, minHeight: 520)
+        }
+        #endif
+    }
+}
+
+/// 함께 쓰는 앱(LeeoKit) 줄. 로드맵 줄과 같이 iOS 는 밀어서, macOS 설정 창은 시트로 연다.
+private struct FamilyRow: View {
+    @State private var showFamily = false
+
+    var body: some View {
+        #if os(iOS)
+        LeeoFamilySettingsRow<KACCoachingLogSpec>()
+        #else
+        Button {
+            showFamily = true
+        } label: {
+            Label(LeeoFamilyText.entry, systemImage: "square.grid.2x2")
+        }
+        .sheet(isPresented: $showFamily) {
+            NavigationStack {
+                LeeoFamilyView<KACCoachingLogSpec>()
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("닫기", systemImage: "xmark") { showFamily = false }
                         }
                     }
             }
