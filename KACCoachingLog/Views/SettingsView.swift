@@ -57,6 +57,9 @@ struct SettingsView: View {
 
     var body: some View {
         Form {
+            // 요금제와 응원: 무료 앱이라 응원 한 줄. 판매 중인 팁이 있어야 칸이 선다.
+            TipJarSection()
+
             Section {
                 Picker("자격증", selection: $certification) {
                     Section(CertificationBody.kca.title) {
@@ -169,11 +172,6 @@ struct SettingsView: View {
             // 함께 쓰는 앱 - 같은 사람이 만든 다른 앱 (LeeoKit).
             Section {
                 FamilyRow()
-            }
-
-            // 개발자 응원하기 — 판매 중인 팁이 있어야 선다.
-            Section {
-                TipJarRow()
             }
         }
         .formStyle(.grouped)
@@ -393,33 +391,42 @@ private struct RoadmapRow: View {
     }
 }
 
-/// 개발자 응원하기 줄. iOS 설정은 NavigationStack 안이라 밀어서 열고,
-/// macOS 설정 창에는 내비게이션이 없어 시트로 연다.
-private struct TipJarRow: View {
+/// 설정 맨 위 '요금제와 응원' 칸. 지금은 개발자 응원하기 한 줄뿐이라 팁이 없으면 칸째 숨는다.
+/// iOS 설정은 NavigationStack 안이라 밀어서 열고, macOS 설정 창에는 내비게이션이 없어 시트로 연다.
+private struct TipJarSection: View {
     @ObservedObject private var tipJar = KACCoachingLogSpec.tipJar
     @State private var showTipJar = false
 
     var body: some View {
+        if tipJar.isAvailable {
+            Section {
+                row
+            } header: {
+                Text(LeeoTipText.planSection)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var row: some View {
         #if os(iOS)
         LeeoTipJarLink<KACCoachingLogSpec>(tipJar: tipJar)
         #else
-        if tipJar.isAvailable {
-            Button {
-                showTipJar = true
-            } label: {
-                Label(LeeoTipText.entry, systemImage: "heart.fill")
-            }
-            .sheet(isPresented: $showTipJar) {
-                NavigationStack {
-                    LeeoTipJarView<KACCoachingLogSpec>(tipJar: tipJar)
-                        .toolbar {
-                            ToolbarItem(placement: .cancellationAction) {
-                                Button("닫기", systemImage: "xmark") { showTipJar = false }
-                            }
+        Button {
+            showTipJar = true
+        } label: {
+            Label(LeeoTipText.entry, systemImage: "heart.fill")
+        }
+        .sheet(isPresented: $showTipJar) {
+            NavigationStack {
+                LeeoTipJarView<KACCoachingLogSpec>(tipJar: tipJar)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("닫기", systemImage: "xmark") { showTipJar = false }
                         }
-                }
-                .frame(minWidth: 420, minHeight: 520)
+                    }
             }
+            .frame(minWidth: 420, minHeight: 520)
         }
         #endif
     }
