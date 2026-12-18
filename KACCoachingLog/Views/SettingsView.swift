@@ -173,6 +173,11 @@ struct SettingsView: View {
             Section {
                 FamilyRow()
             }
+
+            // 내 데이터는 어디에 — 무엇이 어디에 있는지, 개발자에게 보내는 것을 끄는 스위치 (LeeoKit).
+            Section {
+                DataPromiseRow()
+            }
         }
         .formStyle(.grouped)
         .navigationTitle("설정")
@@ -352,6 +357,34 @@ private struct FamilyRow: View {
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
                             Button("닫기", systemImage: "xmark") { showFamily = false }
+                        }
+                    }
+            }
+            .frame(minWidth: 420, minHeight: 520)
+        }
+        #endif
+    }
+}
+
+/// 내 데이터는 어디에(LeeoKit) 줄. 금고 줄과 같이 iOS 는 밀어서, macOS 설정 창은 시트로 연다.
+private struct DataPromiseRow: View {
+    @State private var showDataPromise = false
+
+    var body: some View {
+        #if os(iOS)
+        LeeoDataPromiseLink<KACCoachingLogSpec>()
+        #else
+        Button {
+            showDataPromise = true
+        } label: {
+            Label(LeeoDataPromiseText.entry, systemImage: "lock.shield")
+        }
+        .sheet(isPresented: $showDataPromise) {
+            NavigationStack {
+                LeeoDataPromiseView<KACCoachingLogSpec>()
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("닫기", systemImage: "xmark") { showDataPromise = false }
                         }
                     }
             }
