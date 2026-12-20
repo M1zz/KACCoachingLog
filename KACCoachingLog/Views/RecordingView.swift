@@ -160,7 +160,7 @@ struct RecordingView: View {
             Section("코칭 구분") {
                 Picker("구분", selection: $draft.kind) {
                     ForEach(certification.sessionKinds) { kind in
-                        Text(kind.title).tag(kind)
+                        Text(kind.segmentTitle).accessibilityLabel(kind.title).tag(kind)
                     }
                 }
                 .pickerStyle(.segmented)

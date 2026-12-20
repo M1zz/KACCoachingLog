@@ -149,7 +149,7 @@ struct SettingsView: View {
             Section {
                 if certification.body == .kca {
                     LabeledContent("코칭일지 양식", value: KACTemplateParts.templateVersion)
-                    LabeledContent("점검 규칙", value: "작성 시 유의사항 1~9번")
+                    LabeledContent("점검 규칙", value: String(localized: "작성 시 유의사항 1~9번"))
                 } else {
                     LabeledContent("코칭 로그 양식", value: "ICF Coaching Log (CSV)")
                 }

@@ -18,6 +18,11 @@ enum SessionKind: String, CaseIterable, Codable, Identifiable {
         }
     }
 
+    /// 세 칸짜리 고르기에 들어가는 이름 — 한 칸이 좁아 긴 번역은 잘린다.
+    var segmentTitle: String {
+        self == .coachTheCoach ? String(localized: "session.kind.ctc.segment", defaultValue: "받은 코치더코치") : title
+    }
+
     var shortTitle: String {
         switch self {
         case .paid: return String(localized: "유료")

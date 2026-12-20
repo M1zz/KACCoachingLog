@@ -415,7 +415,29 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld sessions · %@"
+            "value" : "%#@sessions@ · %2$@"
+          },
+          "substitutions" : {
+            "sessions" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg session"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg sessions"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -625,9 +647,21 @@
     "C 고객명: %lld명의 이름이 필요해요" : {
       "localizations" : {
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "C Client: %lld name(s) needed"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "C Client: %lld name needed"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "C Client: %lld names needed"
+                }
+              }
+            }
           }
         }
       }
@@ -2053,9 +2087,21 @@
     "오류가 %lld건 있어요. 목록에서 빨간 표시가 있는 기록을 열어 고친 뒤 내보내 주세요." : {
       "localizations" : {
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "There are %lld errors. Open the records marked in red, fix them, then export."
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "There is %lld error. Open the record marked in red, fix it, then export."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "There are %lld errors. Open the records marked in red, fix them, then export."
+                }
+              }
+            }
           }
         }
       }
@@ -2376,7 +2422,29 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Allowed %1$@ · %2$lld more minutes to count"
+            "value" : "Allowed %1$@ · %#@minutes@ to count"
+          },
+          "substitutions" : {
+            "minutes" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg more minute"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg more minutes"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko" : {
@@ -2462,7 +2530,49 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Log Check · %1$lld errors · %2$lld warnings"
+            "value" : "Log Check · %#@errors@ · %#@warnings@"
+          },
+          "substitutions" : {
+            "errors" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg error"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg errors"
+                    }
+                  }
+                }
+              }
+            },
+            "warnings" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg warning"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg warnings"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko" : {
@@ -2488,7 +2598,49 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Log check: %1$lld errors · %2$lld warnings"
+            "value" : "Log check: %#@errors@ · %#@warnings@"
+          },
+          "substitutions" : {
+            "errors" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg error"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg errors"
+                    }
+                  }
+                }
+              }
+            },
+            "warnings" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg warning"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg warnings"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ko" : {
@@ -2918,9 +3070,21 @@
     "최대 인정 시간까지 %lld분 남았어요." : {
       "localizations" : {
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld minutes left until the maximum."
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minute left until the maximum."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minutes left until the maximum."
+                }
+              }
+            }
           }
         }
       }
@@ -2988,9 +3152,21 @@
     "코칭 %lld건" : {
       "localizations" : {
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld coaching sessions"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld coaching session"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld coaching sessions"
+                }
+              }
+            }
           }
         }
       }
@@ -3791,9 +3967,21 @@
       "comment" : "Siri: number of sessions found",
       "localizations" : {
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Found %lld coaching sessions."
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Found %lld coaching session."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Found %lld coaching sessions."
+                }
+              }
+            }
           }
         }
       }
@@ -3890,9 +4078,49 @@
       "comment" : "Siri: log file made. Argument is the number of sessions",
       "localizations" : {
         "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Made a coaching log file from %lld session."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Made a coaching log file from %lld sessions."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "작성 시 유의사항 1~9번" : {
+      "localizations" : {
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Made a coaching log file from %lld sessions."
+            "value" : "Writing notes 1–9"
+          }
+        }
+      }
+    },
+    "session.kind.ctc.segment" : {
+      "comment" : "Coach-the-coach as one of three segment labels. Keep it short (about 12 characters)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CTC Received"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "받은 코치더코치"
           }
         }
       }
