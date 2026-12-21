@@ -424,16 +424,20 @@ private struct RoadmapRow: View {
     }
 }
 
-/// 설정 맨 위 '요금제와 응원' 칸. 지금은 개발자 응원하기 한 줄뿐이라 팁이 없으면 칸째 숨는다.
+/// 설정 맨 위 '요금제와 응원' 칸: 개발자 응원하기 → 내 회원 카드(응원한 사람은 브론즈 카드를 받는다).
+/// 팁도 카드도 없으면 칸째 숨는다.
 /// iOS 설정은 NavigationStack 안이라 밀어서 열고, macOS 설정 창에는 내비게이션이 없어 시트로 연다.
 private struct TipJarSection: View {
     @ObservedObject private var tipJar = KACCoachingLogSpec.tipJar
+    @ObservedObject private var membership = LeeoMembership.shared
     @State private var showTipJar = false
+    @State private var showCard = false
 
     var body: some View {
-        if tipJar.isAvailable {
+        if tipJar.isAvailable || membership.grade != nil {
             Section {
-                row
+                tipRow
+                cardRow
             } header: {
                 Text(LeeoTipText.planSection)
             }
@@ -441,25 +445,57 @@ private struct TipJarSection: View {
     }
 
     @ViewBuilder
-    private var row: some View {
+    private var tipRow: some View {
         #if os(iOS)
         LeeoTipJarLink<KACCoachingLogSpec>(tipJar: tipJar)
         #else
-        Button {
-            showTipJar = true
-        } label: {
-            Label(LeeoTipText.entry, systemImage: "heart.fill")
-        }
-        .sheet(isPresented: $showTipJar) {
-            NavigationStack {
-                LeeoTipJarView<KACCoachingLogSpec>(tipJar: tipJar)
-                    .toolbar {
-                        ToolbarItem(placement: .cancellationAction) {
-                            Button("닫기", systemImage: "xmark") { showTipJar = false }
-                        }
-                    }
+        if tipJar.isAvailable {
+            Button {
+                showTipJar = true
+            } label: {
+                Label(LeeoTipText.entry, systemImage: "heart.fill")
             }
-            .frame(minWidth: 420, minHeight: 520)
+            .sheet(isPresented: $showTipJar) {
+                NavigationStack {
+                    LeeoTipJarView<KACCoachingLogSpec>(tipJar: tipJar)
+                        .toolbar {
+                            ToolbarItem(placement: .cancellationAction) {
+                                Button("닫기", systemImage: "xmark") { showTipJar = false }
+                            }
+                        }
+                }
+                .frame(minWidth: 420, minHeight: 520)
+            }
+        }
+        #endif
+    }
+
+    @ViewBuilder
+    private var cardRow: some View {
+        #if os(iOS)
+        LeeoMemberCardRow<KACCoachingLogSpec>()
+        #else
+        if let grade = membership.grade {
+            Button {
+                showCard = true
+            } label: {
+                Label {
+                    Text(LeeoMemberCardText.entry)
+                } icon: {
+                    Image(systemName: "creditcard.fill").foregroundStyle(grade.tint)
+                }
+            }
+            .sheet(isPresented: $showCard) {
+                NavigationStack {
+                    LeeoMemberCardView<KACCoachingLogSpec>()
+                        .toolbar {
+                            ToolbarItem(placement: .cancellationAction) {
+                                Button("닫기", systemImage: "xmark") { showCard = false }
+                            }
+                        }
+                }
+                .frame(minWidth: 420, minHeight: 560)
+            }
         }
         #endif
     }
