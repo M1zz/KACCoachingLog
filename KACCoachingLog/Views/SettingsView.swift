@@ -480,7 +480,7 @@ private struct TipJarSection: View {
                 showCard = true
             } label: {
                 Label {
-                    Text(LeeoMemberCardText.entry)
+                    Text(membership.cardTitle)
                 } icon: {
                     Image(systemName: "creditcard.fill").foregroundStyle(grade.tint)
                 }
