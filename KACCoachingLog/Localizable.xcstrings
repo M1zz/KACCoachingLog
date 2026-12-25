@@ -37,7 +37,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Korea Coach Association"
+            "value" : "Korea Coach Association (KCA)"
           }
         }
       }
@@ -227,6 +227,12 @@
             "state" : "translated",
             "value" : "%@: group coach-the-coach needs 3 to 5 candidates."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: 그룹 코치더코치는 응시자가 3~5명이어야 해요."
+          }
         }
       }
     },
@@ -235,7 +241,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@: group coaching needs up to 3 client names (all of them if fewer than 3)."
+            "value" : "%@: group coaching needs 3 client names (or all of them if fewer than 3)."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: 그룹코칭은 고객명을 3명(3명 미만이면 전원)까지 적어야 해요."
           }
         }
       }
@@ -285,7 +297,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@: check the certification number format (e.g. KPC00000). Only KCA-certified coaches count."
+            "value" : "%@: check the credential number format (e.g. KPC00000). Only KCA-certified coaches count."
           }
         }
       }
@@ -297,6 +309,12 @@
             "state" : "translated",
             "value" : "%1$@: the minutes entered (%2$lld) differ from the time range (%3$lld min)."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: 입력한 시간(%lld분)이 시간 범위(%lld분)와 달라요."
+          }
         }
       }
     },
@@ -306,6 +324,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@: the minutes entered differ from the time range × %2$lld."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: 입력한 시간이 시간 범위×%lld배와 달라요."
           }
         }
       }
@@ -325,7 +349,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@: the coach-the-coach coach's certification number is missing."
+            "value" : "%@: the coach's credential number is missing for this coach-the-coach session."
           }
         }
       }
@@ -335,7 +359,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@: the coach-the-coach coach's name is missing."
+            "value" : "%@: the coach's name is missing for this coach-the-coach session."
           }
         }
       }
@@ -356,6 +380,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ requires at least %2$lld clients. (Now %3$lld)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@는 고객이 %lld명 이상 필요해요. (현재 %lld명)"
           }
         }
       }
@@ -577,7 +607,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1:1 and 1:2 coach-the-coach only counts for %@."
+            "value" : "1:1 and 1:2 coach-the-coach sessions must be %@ to count."
           }
         }
       }
@@ -671,7 +701,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "C Client: the coach-the-coach coach's name is needed"
+            "value" : "C Client: the coach's name is needed"
           }
         }
       }
@@ -681,7 +711,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "C Client: the coach's certification number is needed"
+            "value" : "C Client: the coach's credential number is needed"
           }
         }
       }
@@ -781,7 +811,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "On iOS 26 and macOS 26 or later, on-device SpeechAnalyzer is used. On earlier versions, turning off “On-device recognition only” may send audio to Apple servers. Record coaching only with your client's consent."
+            "value" : "On iOS 26 and macOS 26 or later, on-device SpeechAnalyzer is used. On earlier versions, turning off “On-device Recognition Only” may send audio to Apple servers. Record coaching only with your client's consent."
           }
         }
       }
@@ -841,7 +871,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Privacy protection (app lock)"
+            "value" : "Privacy Protection (App Lock)"
           }
         }
       }
@@ -1051,7 +1081,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Group of 3–5 (counts once)"
+            "value" : "Group of 3–5 (not doubled)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "그룹 3~5명 (1배 인정)"
           }
         }
       }
@@ -1252,7 +1288,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recordings Size"
+            "value" : "Recording Storage"
           }
         }
       }
@@ -1272,7 +1308,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Back up recordings too"
+            "value" : "Back Up Recordings Too"
           }
         }
       }
@@ -1353,6 +1389,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Total Coaching Hours"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "누적 코칭 시간"
           }
         }
       }
@@ -1552,7 +1594,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Coach-the-coach received is %1$@. %2$@ allows up to %3$lld hours."
+            "value" : "You have %1$@ of coach-the-coach received. %2$@ allows up to %3$lld hours."
           }
         }
       }
@@ -1703,7 +1745,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "New Coaching"
+            "value" : "New Session"
           }
         }
       }
@@ -1780,6 +1822,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The start time is when you tap the button and the end time is when you tap “End”. Practice done during coach training doesn't go in the log."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시작 시각은 버튼을 누른 순간, 종료 시각은 ‘종료’를 누른 순간으로 기록돼요. 코칭 교육 시간 중 실습은 코칭일지에 넣지 않아요."
           }
         }
       }
@@ -2123,6 +2171,12 @@
             "state" : "translated",
             "value" : "Include the Form's Example Rows (7–10)"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원본 양식의 예시 행(7~10행) 포함"
+          }
         }
       }
     },
@@ -2151,7 +2205,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paid coaching is %1$@. %2$@ requires at least %3$lld paid hours."
+            "value" : "You have %1$@ of paid coaching. %2$@ requires at least %3$lld paid hours."
           }
         }
       }
@@ -2161,7 +2215,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The paid and free columns get the same minutes as the time range. A different value may be treated as a writing error."
+            "value" : "The paid and free columns get the same minutes as the time range. A different value may be treated as an error in the log."
           }
         }
       }
@@ -2211,7 +2265,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Requirements can change. Check the latest guidance from %@ before applying."
+            "value" : "Requirements can change. Check the latest guidance from the %@ before applying."
           }
         }
       }
@@ -2231,7 +2285,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Candidate name"
+            "value" : "Candidate Name"
           }
         }
       }
@@ -2241,7 +2295,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Candidate name (top of sheet)"
+            "value" : "Candidate Name (top of sheet)"
           }
         }
       }
@@ -2281,7 +2335,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This device doesn't support on-device recognition. Turn off “On-device recognition only” in Settings to transcribe with server recognition."
+            "value" : "This device doesn't support on-device recognition. Turn off “On-device Recognition Only” in Settings to transcribe with server recognition."
           }
         }
       }
@@ -2321,7 +2375,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This session only counts for %@. Saving it as is will mark it as an error. The recording is kept."
+            "value" : "This session must be %@ to count. Saving it as is will mark it as an error. The recording is kept."
           }
         }
       }
@@ -2520,7 +2574,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Check"
+            "value" : "Log Check"
           }
         }
       }
@@ -2769,7 +2823,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Checks"
+            "value" : "Log Check Rules"
           }
         }
       }
@@ -2982,7 +3036,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The first time, downloading the Korean speech model may take a while."
+            "value" : "The first time, downloading the speech model may take a while."
           }
         }
       }
@@ -3042,7 +3096,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Total coaching is %1$@. %2$@ requires %3$lld hours."
+            "value" : "You have %1$@ of coaching in total. %2$@ requires %3$lld hours."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "총 코칭 시간이 %@이에요. %@는 %lld시간이 필요해요."
           }
         }
       }
@@ -3052,7 +3112,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Total coaching is %1$@. Some sessions may be rejected, so aim for %2$lld hours or more to be safe."
+            "value" : "You have %1$@ of coaching in total. Some sessions may be rejected, so aim for %2$lld hours or more to be safe."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "총 코칭 시간이 %@이에요. 일부 세션이 탈락할 수 있으니 %lld시간 이상으로 넉넉히 채우는 것이 안전해요."
           }
         }
       }
@@ -3144,7 +3210,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Coach-the-Coach Coach Name"
+            "value" : "Coach's Name"
           }
         }
       }
@@ -3266,7 +3332,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Goes in the coach name at the top of the coaching log."
+            "value" : "Goes in the coach name field at the top of the coaching log."
           }
         }
       }
@@ -3308,6 +3374,12 @@
             "state" : "translated",
             "value" : "Start Coaching: record and log the start and end times"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "코칭 시작: 녹음하며 시작 · 종료 시각을 적어요"
+          }
         }
       }
     },
@@ -3316,7 +3388,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Only practice from the day %1$@ training (%2$lld h) started counts. Earlier sessions are marked as errors."
+            "value" : "Practice only counts from the day your %1$@ training (%2$lld h) started. Earlier sessions are marked as errors."
           }
         },
         "ko" : {
@@ -3342,7 +3414,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Coaching"
+            "value" : "Session in Progress"
           }
         }
       }
@@ -3373,6 +3445,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Practice done during coach training doesn't go in the log."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "코칭 교육 시간 중 실습은 코칭일지에 넣지 않아요."
           }
         }
       }
@@ -3582,7 +3660,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A session only counts for %@."
+            "value" : "Sessions must be %@ to count."
           }
         }
       }
@@ -3618,7 +3696,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "KCA rule: more than 5 writing errors is grounds for failing, and erroneous sessions are excluded from the total. The app can't tell practice done during training (note 5), so remove it yourself."
+            "value" : "KCA rule: more than 5 entry errors is grounds for failing, and sessions with errors are left out of the total. The app can't tell which practice was done during training (note 5), so remove it yourself."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "협회 기준: 건별 작성 오류가 5개를 초과하면 탈락 사유이고, 오류 건의 시간은 합계에서 제외돼요. 코칭 교육 중 실시한 실습(유의사항 5번)은 앱이 구분할 수 없으니 직접 빼 주세요."
           }
         }
       }
@@ -3690,6 +3774,12 @@
             "state" : "translated",
             "value" : "Opens the coaching session recorder."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "코칭 세션 녹음 화면을 열어요."
+          }
         }
       }
     },
@@ -3739,6 +3829,12 @@
             "state" : "translated",
             "value" : "Opens the chosen coaching session in the app."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "고른 코칭 기록을 앱에서 열어요."
+          }
         }
       }
     },
@@ -3749,6 +3845,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The coaching session to open. Find it by client name or topic."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "열 코칭 기록. 고객 이름이나 주제로 찾아요."
           }
         }
       }
@@ -3828,7 +3930,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Check the latest guidance from %@ before applying."
+            "value" : "Check the latest guidance from the %@ before applying."
           }
         }
       }
@@ -3861,6 +3963,12 @@
             "state" : "translated",
             "value" : "App Lock is on, so your coaching sessions stay private."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱 잠금이 켜져 있어 코칭 기록을 보여드릴 수 없어요."
+          }
         }
       }
     },
@@ -3870,7 +3978,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Couldn’t find that coaching session."
+            "value" : "Couldn't find that coaching session."
           }
         }
       }
@@ -3881,7 +3989,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This session doesn’t have a transcript."
+            "value" : "This session doesn't have a transcript."
           }
         }
       }
@@ -3916,6 +4024,12 @@
             "state" : "translated",
             "value" : "Gets the coaching sessions in a period, newest first. Leave the dates empty for all sessions, or narrow them down by client name or topic."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "고른 기간의 코칭 기록을 최근 것부터 가져와요. 기간을 비우면 모든 기록이고, 고객 이름이나 주제로 거를 수 있어요."
+          }
         }
       }
     },
@@ -3927,6 +4041,12 @@
             "state" : "translated",
             "value" : "Start Date"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시작일"
+          }
         }
       }
     },
@@ -3937,6 +4057,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "End Date"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "종료일"
           }
         }
       }
@@ -4003,7 +4129,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gets the transcript of the chosen coaching session’s recording."
+            "value" : "Gets the transcript of the chosen coaching session's recording."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "고른 코칭 기록의 녹음을 글로 바꾼 대화를 가져와요."
           }
         }
       }
@@ -4014,7 +4146,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Which session’s transcript do you want?"
+            "value" : "Which session's transcript do you want?"
           }
         }
       }
@@ -4036,7 +4168,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Here’s the transcript of “%@”."
+            "value" : "Here's the transcript of “%@”."
           }
         }
       }
@@ -4059,6 +4191,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Makes the coaching log file to submit from the sessions in a period: an Excel workbook for the Korea Coach Association, a CSV for ICF. Leave the dates empty to include every session."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "고른 기간의 코칭 기록으로 제출용 코칭일지 파일을 만들어요. 한국코치협회는 엑셀, ICF는 CSV예요. 기간을 비우면 모든 기록이 들어가요."
           }
         }
       }
@@ -4102,7 +4240,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Writing notes 1–9"
+            "value" : "Form notes 1–9"
           }
         }
       }
