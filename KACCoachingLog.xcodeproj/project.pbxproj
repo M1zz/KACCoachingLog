@@ -162,7 +162,7 @@
 				};
 			};
 			buildConfigurationList = 4B1A0C00000000000000000A /* Build configuration list for PBXProject "KACCoachingLog" */;
-			developmentRegion = ko;
+			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				ko,
