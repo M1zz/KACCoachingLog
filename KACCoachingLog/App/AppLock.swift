@@ -1,8 +1,6 @@
 import LocalAuthentication
 import SwiftUI
-#if os(iOS)
 import LeeoKit
-#endif
 #if os(iOS)
 import UIKit
 #endif
@@ -104,6 +102,8 @@ struct LockScreen: View {
                     .font(.system(size: 56))
                     .foregroundStyle(.tint)
                     .accessibilityHidden(true)
+                    // 인증에 실패했을 때만 자물쇠를 살짝 흔든다(취소는 메시지가 없어 흔들지 않는다).
+                    .leeoShake(trigger: lock.errorMessage, when: lock.errorMessage != nil)
                 Text("코칭일지가 잠겨 있어요")
                     .font(.title2.bold())
                 if lock.isLocked {
