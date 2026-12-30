@@ -7,7 +7,7 @@
       "localizations" : {
         "ko" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "코칭일지"
           }
         },
@@ -25,7 +25,7 @@
       "localizations" : {
         "ko" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "KACCoachingLog"
           }
         },
@@ -60,7 +60,7 @@
       "localizations" : {
         "ko" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "코칭 세션을 녹음해 코칭일지와 대화 기록을 만들기 위해 마이크를 사용합니다."
           }
         },
@@ -78,7 +78,7 @@
       "localizations" : {
         "ko" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "녹음한 코칭 대화를 텍스트로 변환하기 위해 음성 인식을 사용합니다."
           }
         },
