@@ -1,4 +1,5 @@
 import SwiftUI
+import LeeoKit
 
 /// 달력으로 보는 코칭 — 날마다 몇 건 했는지. 날짜를 누르면 그날 기록이 아래에 나온다.
 struct CalendarView: View {
@@ -68,7 +69,7 @@ struct CalendarView: View {
                 Text("\(inMonth.count)건 · \(KACDuration.hoursMinutes(minutes))")
                     .font(.body)
                     .foregroundStyle(.secondary)
-                    .monospacedDigit()
+                    .leeoRolling([inMonth.count, minutes])
             }
             Spacer()
 

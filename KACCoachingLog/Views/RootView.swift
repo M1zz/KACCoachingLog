@@ -683,7 +683,7 @@ struct SummaryCard: View {
             }
             Text(KACDuration.hoursMinutes(summary.totalMinutes))
                 .font(.title2.weight(.bold))
-                .monospacedDigit()
+                .leeoRolling(summary.totalMinutes)
             ProgressView(value: goalMinutes > 0 ? min(1, Double(summary.totalMinutes) / Double(goalMinutes)) : 0)
             // Two columns so "27시간 45분" never runs into the next value at body size.
             LazyVGrid(columns: [GridItem(.flexible(), alignment: .leading), GridItem(.flexible(), alignment: .leading)],
@@ -702,6 +702,7 @@ struct SummaryCard: View {
                 )
                 .font(.body)
                 .foregroundStyle(errorCount > 0 ? LogPalette.rejected : LogPalette.caution)
+                .leeoRolling([errorCount, warningCount])
             } else if summary.entryCount > 0 {
                 Label("작성 점검 통과", systemImage: "checkmark.seal.fill")
                     .font(.body)
@@ -718,7 +719,7 @@ struct SummaryCard: View {
                 .foregroundStyle(.secondary)
             Text(value)
                 .font(.body.weight(.medium))
-                .monospacedDigit()
+                .leeoRolling(value)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
         }

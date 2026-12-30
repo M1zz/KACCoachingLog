@@ -1,5 +1,6 @@
 import SwiftData
 import SwiftUI
+import LeeoKit
 import UniformTypeIdentifiers
 
 struct ExportView: View {
@@ -70,17 +71,23 @@ struct ExportView: View {
                         DatePicker("종료일", selection: $rangeEnd, displayedComponents: .date)
                     }
                     LabeledContent("포함되는 코칭", value: String(localized: "\(entries.count)건"))
+                        .leeoRolling(entries.count)
                 }
 
                 Section("합계 미리보기") {
                     LabeledContent("총 유료 코칭 시간", value: KACDuration.hoursMinutes(summary.paidMinutes))
+                        .leeoRolling(summary.paidMinutes)
                     LabeledContent("총 무료 코칭 시간", value: KACDuration.hoursMinutes(summary.totalFreeMinutes))
+                        .leeoRolling(summary.totalFreeMinutes)
                     if certification.countsCoachTheCoach {
                         LabeledContent("└ 받은 코치더코치 포함", value: KACDuration.hoursMinutes(summary.ctcMinutes))
+                            .leeoRolling(summary.ctcMinutes)
                     }
                     LabeledContent("총 코칭시간 합계", value: KACDuration.hoursMinutes(summary.totalMinutes))
+                        .leeoRolling(summary.totalMinutes)
                     LabeledContent("\(certification.title) 필요 시간", value: String(localized: "\(certification.practiceHours)시간"))
                     LabeledContent("고객 수", value: String(localized: "\(summary.uniqueClientCount)명"))
+                        .leeoRolling(summary.uniqueClientCount)
                 }
 
                 Section {
