@@ -242,6 +242,11 @@ struct RootView: View {
         #endif
     }
 
+    /// 목록 위에 시트가 떠 있는가.
+    private var isSheetUp: Bool {
+        showRecording || editingDraft != nil || showCalendar || showExport || showSettings
+    }
+
     private var isRegularWidth: Bool {
         #if os(iOS)
         horizontalSizeClass == .regular
@@ -364,6 +369,8 @@ struct RootView: View {
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if newDesign { startBar }
         }
+        // 피사계 심도: 시트가 뜬 동안 목록이 뒤로 물러난다. 넓은 화면 · 맥은 목록이 한 칸뿐이라 걸지 않는다.
+        .leeoDepth(!isRegularWidth && isSheetUp)
         // 목록 위에 앱 이름을 적지 않는다. 맥에서는 창 제목이라 그대로 둔다.
         #if os(iOS)
         .navigationTitle("")
