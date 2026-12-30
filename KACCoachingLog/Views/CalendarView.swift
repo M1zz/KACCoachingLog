@@ -27,6 +27,8 @@ struct CalendarView: View {
                         monthHeader(byDay)
                         weekdayHeader
                         dayGrid(byDay)
+                            // 옆으로 돌리기: 다음 달은 오른쪽에서, 이전 달은 왼쪽에서 들어온다.
+                            .leeoPan(calendar.component(.year, from: month) * 12 + calendar.component(.month, from: month))
                     }
                     .padding(.vertical, 8)
                 }
